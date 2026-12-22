@@ -1036,6 +1036,10 @@ gst_metamux_worker_task (gpointer userdata)
 
   // Take the buffer from the queue item and null the object pointer.
   buffer = GST_BUFFER (g_steal_pointer (&item->object));
+
+  // A tee may still share the buffer with its other branches.
+  buffer = gst_buffer_make_writable (buffer);
+
   GST_TRACE_OBJECT (muxer, "Processing %" GST_PTR_FORMAT, buffer);
 
   GST_METAMUX_LOCK (muxer);
