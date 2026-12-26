@@ -580,6 +580,8 @@ qmmfsrc_video_pad_fixate_caps (GstPad * pad)
   caps = gst_pad_get_allowed_caps (pad);
   g_return_val_if_fail (caps != NULL, FALSE);
 
+  caps = gst_qmmfsrc_prefer_full_range (caps, DEFAULT_VIDEO_RAW_FORMAT);
+
   // need to update some params, so mark it writable here
   caps = gst_caps_make_writable (caps);
   structure = gst_caps_get_structure (caps, 0);
