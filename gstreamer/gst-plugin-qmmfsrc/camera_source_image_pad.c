@@ -449,6 +449,8 @@ qmmfsrc_image_pad_fixate_caps (GstPad * pad)
   caps = gst_pad_get_allowed_caps (pad);
   g_return_val_if_fail (caps != NULL, FALSE);
 
+  caps = gst_qmmfsrc_prefer_full_range (caps, DEFAULT_IMAGE_RAW_FORMAT);
+
   // Immediately return the fetched caps if they are fixed.
   if (gst_caps_is_fixed (caps)) {
     image_pad_send_stream_start (pad);
